@@ -8,10 +8,11 @@ object rojo {
 object naranja {
     method esDeColorFuerte() {
       return false
+      
     }
   
 }
-object celste {
+object celeste {
     method esDeColorFuerte() {
       return false
     }
@@ -55,6 +56,7 @@ object vidrio {
     return true
   }
 }
+//COSAS
 object remera {
   method color() {
     return rojo
@@ -65,6 +67,45 @@ object remera {
   method peso() {
     return 800
   }
+  method esDeColorFuerte() {
+    return self.color().esDeColorFuerte()
+  }
+}
+
+object arito {
+  method color(){
+    return celeste
+
+  }
+  method material() {
+    return cobre
+  }
+  method peso() {
+    return 180
+  }
+     method esDeColorFuerte(){
+    return self.color().esFuerte()
+  }
+   
+}
+object banquito {
+  var color = naranja
+
+  method material() {
+    return madera
+  }
+   method peso() {
+    return 1700
+  }
+  method color() {
+    return color
+  }
+  method color(cambiarColor) {
+    color = cambiarColor
+  }
+  method esDeColorFuerte() {
+  return self.color().esDeColorFuerte()
+}
 }
 object pelota {
   method color() {
@@ -78,7 +119,7 @@ object pelota {
   }
 }
 object biblioteca {
-  method colo() {
+  method color() {
     return verde
   }
   method material() {
@@ -89,25 +130,76 @@ object biblioteca {
   }
 }
 object munieco {
-    var  pesoActual = 1000
+    var  peso = 20
   
   method color() {
-    return celste
+    return celeste
   }
   method material() {
     return vidrio
   }
   method peso() {
-    return pesoActual
+    return peso
   }
-  method cambiarPeso(nuevoPeso) {
-    pesoActual = nuevoPeso
+  method peso(nuevoPeso) {
+    peso = nuevoPeso
+  }
+   method esDeColorFuerte(){
+    return self.color().esDeColorFuerte()
   }
 }
 object placa {
+  var peso = 10
+  var color = rojo
+  
   method material() {
     return cobre
   }
-  //falta peso variable
-  //falta color variable
+  method peso() {
+    return peso
+  }
+  method peso(nuevoPeso) {
+    peso = nuevoPeso
+  }
+  method color(){
+    return color
+  }
+  method color(cambiarColor) {
+    color = cambiarColor
+  }
+  method esDeColorFuerte(){
+    return self.color().esDeColorFuerte()
+  }
+  method esDeMaterialQueBrilla() {
+    return self.material().esDeMaterialQueBrilla()
+  }
+}
+
+object cajita {
+var cosa = pelota
+
+method peso() {
+  return 400 + cosa.peso()
+}
+method esDeColorFuerte() {
+  return self.color().esdeColorFuerte()
+}
+method esDeMaterialQuebrilla() {
+  return self.material().esBrillante()
+}
+method cosa() {
+    return cosa
+  }
+
+  method color() {
+    return rojo
+  }
+  method material() {
+    return cobre
+  }
+  
+  method guardaradentro(unaCosa) {
+   cosa = unaCosa
+  }
+
 }
